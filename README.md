@@ -13,9 +13,10 @@
 
 ## Cài đặt 1-click (Windows 10/11)
 Chỉ cần tải repo về và **bấm đúp vào [`install.bat`](install.bat)**:
-1. Tự kiểm tra và cài các thành phần còn thiếu qua `winget` (**WebView2 Runtime**, **MSVC C++ Build Tools + Windows SDK**, **Rust/Cargo**).
-2. Tự biên dịch bản `release` tối ưu.
-3. Cài đặt vào `%LOCALAPPDATA%\ytb-lite\app\` và tự tạo shortcut **YouTube Lite** kèm icon YouTube ngoài **Desktop**.
+1. Tự kiểm tra **WebView2 Runtime** (cài qua `winget` nếu máy thiếu).
+2. Tự tạo thư mục môi trường riêng **`.env/`** ngay trong thư mục dự án (`RUSTUP_HOME` & `CARGO_HOME`) và cài toolchain Rust GNU (`stable-x86_64-pc-windows-gnu`) — **không sửa PATH toàn máy, không cần cài Visual Studio / MSVC Build Tools**.
+3. Tự biên dịch bản `release` tối ưu bằng chính môi trường trong `.env/`.
+4. Cài đặt vào `%LOCALAPPDATA%\ytb-lite\app\` và tự tạo shortcut **YouTube Lite** kèm icon YouTube ngoài **Desktop**.
 
 Để gỡ cài đặt, bấm đúp vào [`uninstall.bat`](uninstall.bat).
 
