@@ -1,0 +1,49 @@
+! YouTube Lite — Built-in Brave/EasyList-compatible network ad & telemetry filter rules
+! Google Auth domains (accounts.google.com, gstatic.com, oauth2) are hard-whitelisted in Rust.
+
+! === Core Ad Networks ===
+||doubleclick.net^
+||googleadservices.com^
+||googlesyndication.com^
+||adservice.google.com^
+||adservice.google.*^
+||pagead2.googlesyndication.com^
+||tpc.googlesyndication.com^
+||partner.googleadservices.com^
+||securepubads.g.doubleclick.net^
+||googleads.g.doubleclick.net^
+||static.doubleclick.net^
+||pubads.g.doubleclick.net^
+||ade.googlesyndication.com^
+
+! === YouTube Ad & Tracking Endpoints ===
+||youtube.com/api/stats/ads^
+||youtube.com/api/stats/atr^
+||youtube.com/api/stats/qoe?*adformat=
+||youtube.com/pagead/^
+||youtube.com/ptracking^
+||youtube.com/get_midroll_info^
+||youtube.com/youtubei/v1/log_event^
+||youtube.com/error_204^
+||youtube.com/generate_204^
+||youtube.com/pcs/activeview^
+||m.youtube.com/api/stats/ads^
+||m.youtube.com/api/stats/atr^
+||m.youtube.com/pagead/^
+||m.youtube.com/ptracking^
+||m.youtube.com/youtubei/v1/log_event^
+||m.youtube.com/error_204^
+||m.youtube.com/generate_204^
+||youtube-nocookie.com/api/stats/ads^
+||jnn-pa.googleapis.com^
+||play.google.com/log^
+||www.google-analytics.com^
+||ssl.google-analytics.com^
+||googletagmanager.com^
+||googletagservices.com^
+
+! === Ad Video / Banner Assets ===
+||googlevideo.com/videoplayback*&oad=
+||googlevideo.com/videoplayback*&ctier=L&
+||s0.2mdn.net^
+||yt3.ggpht.com/*ad_

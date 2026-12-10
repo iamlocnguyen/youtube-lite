@@ -1,0 +1,24 @@
+[package]
+name = "ytb-lite"
+version = "0.1.0"
+edition = "2024"
+description = "Lightweight ad-free YouTube desktop client in Rust using WebView2 and Brave's adblock engine"
+
+[dependencies]
+tao = "0.34"
+wry = "0.53"
+adblock = "0.13"
+url = "2.5"
+dirs = "6.0"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+webview2-com = "0.38"
+windows-core = "0.61"
+windows = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Com", "Win32_System_Diagnostics_ToolHelp", "Win32_System_ProcessStatus", "Win32_System_Threading"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
