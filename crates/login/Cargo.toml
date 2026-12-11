@@ -1,0 +1,19 @@
+[package]
+name = "ytb-login"
+version.workspace = true
+edition.workspace = true
+description = "Isolated one-shot WebView2 Google login helper that exports DPAPI-encrypted cookies and exits"
+
+[[bin]]
+name = "ytb-login"
+path = "src/main.rs"
+
+[dependencies]
+tao = "0.34"
+wry = "0.53"
+ytb-shared = { path = "../shared" }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+webview2-com = "0.38"
+windows-core = "0.61"
+windows = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Com"] }

@@ -1,29 +1,19 @@
-# YouTube Lite (`ytb-lite`)
+# YouTube Lite
 
-Ứng dụng desktop **YouTube Lite** viết bằng **Rust** cho Windows — không quảng cáo kiểu Brave, hỗ trợ đăng nhập tài khoản Google đầy đủ, và tối ưu RAM siêu nhẹ.
+Ứng dụng desktop **YouTube Lite** viết bằng **Native Rust (`eframe`/`egui`)** cho Windows x64 — giao diện ngoài nhẹ, không chạy WebView2 nền (~87 MB Private RAM), bên trong kết nối thẳng YouTube thật của Google (InnerTube API + đăng nhập Google mã hóa Windows DPAPI + phát video `mpv` giải mã phần cứng GPU không quảng cáo).
 
 ## Tính năng chính
-- **Chặn quảng cáo 2 lớp kiểu Brave:**
-  - Tầng mạng: nhúng thẳng engine Rust [`adblock`](https://crates.io/crates/adblock) của Brave vào WebView2 COM (`WebResourceRequested`) để chặn request quảng cáo & tracking trước khi ra mạng.
-  - Tầng ứng dụng: lọc bỏ trường quảng cáo (`adPlacements`, `playerAds`, `adSlots`) trong phản hồi YouTube, ẩn khung quảng cáo & tắt Ambient Mode nặng GPU/RAM.
-- **Đăng nhập Google 100% chuẩn:** Dùng nhân WebView2 thật và lưu phiên cục bộ tại `%LOCALAPPDATA%\ytb-lite\webview2`, whitelist cứng các domain xác thực Google.
-- **Tối ưu RAM cực nhẹ:**
-  - File thực thi chỉ **~2.5 MB**.
-  - Tổng RAM Working Set (cả cây tiến trình WebView2) ~**38 MB** khi duyệt ở chế độ Lite (`m.youtube.com`), nhờ `--disable-gpu`, giới hạn V8 heap, `ICoreWebView2_19::SetMemoryUsageTargetLevel(LOW)` và dọn working set định kỳ.
+- **100% Native Rust UI (`ytb-lite.exe`):** Không nạp WebView2 ở tiến trình chính (`0` tiến trình `msedgewebview2.exe` chạy nền), hỗ trợ tiếng Việt đầy đủ, cache thumbnail giới hạn RAM.
+- **Đăng nhập Google an toàn & cô lập (`ytb-login.exe`):** Chỉ bật cửa sổ đăng nhập WebView2 đúng 1 lần khi bạn bấm **Đăng nhập Google**, trích xuất cookie mã hóa bằng **Windows DPAPI** (`%LOCALAPPDATA%\ytb-lite\auth.dpapi`), rồi tự đóng sạch WebView2.
+- **Dữ liệu YouTube thật:** Trang chủ cá nhân hóa (Home), Kênh đăng ký (Subscriptions), Tìm kiếm (Search), phân trang "Tải thêm".
+- **Phát video mượt, không quảng cáo (`mpv` + `yt-dlp`):** Giải mã GPU cứng (`--hwdec=auto-safe`), chọn chất lượng (`480p` / `720p` / `1080p` / `1440p` / `Best`), phụ đề tự động (`vi,en`), điều khiển Play/Pause/Seek/Volume ngay trên ứng dụng qua Windows Named Pipe IPC.
 
-## Cài đặt 1-click (Windows 10/11)
-Chỉ cần tải repo về và **bấm đúp vào [`install.bat`](install.bat)**:
-1. Tự kiểm tra **WebView2 Runtime** (cài qua `winget` nếu máy thiếu).
-2. Tự tạo thư mục môi trường riêng **`.env/`** ngay trong thư mục dự án (`RUSTUP_HOME` & `CARGO_HOME`) và cài toolchain Rust GNU (`stable-x86_64-pc-windows-gnu`) — **không sửa PATH toàn máy, không cần cài Visual Studio / MSVC Build Tools**.
-3. Tự biên dịch bản `release` tối ưu bằng chính môi trường trong `.env/`.
-4. Cài đặt vào `%LOCALAPPDATA%\ytb-lite\app\` và tự tạo shortcut **YouTube Lite** kèm icon YouTube ngoài **Desktop**.
+## Cài đặt 1-click
+Chạy file `install.bat` (nhấp đúp):
+- Tự cài môi trường Rust GNU cục bộ vào `.env\` (không đụng `PATH`, không cần Visual Studio/MSVC).
+- Biên dịch `ytb-lite.exe` + `ytb-login.exe` bản release.
+- Tự tải sẵn `mpv.exe` và `yt-dlp.exe` bản portable vào `%LOCALAPPDATA%\ytb-lite\bin\`.
+- Tạo shortcut **YouTube Lite** ngoài Desktop.
 
-Để gỡ cài đặt, bấm đúp vào [`uninstall.bat`](uninstall.bat).
-
-## Phím tắt trong ứng dụng
-| Phím tắt | Chức năng |
-| :--- | :--- |
-| `Ctrl + Shift + M` | Chuyển đổi qua lại giữa chế độ **Lite** (`m.youtube.com`) và **Desktop** (`www.youtube.com`) |
-| `Ctrl + Shift + A` | Bật / tắt khiên chặn quảng cáo (hiển thị bộ đếm trên thanh tiêu đề) |
-| `Alt + Left` / `Alt + Right` | Quay lại / Đi tiếp |
-| `F5` | Tải lại trang |
+## Gỡ cài đặt
+Chạy `uninstall.bat` để gỡ ứng dụng, shortcut Desktop và tùy chọn xóa phiên đăng nhập Google.
